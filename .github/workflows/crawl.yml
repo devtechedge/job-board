@@ -5,6 +5,9 @@ on:
     - cron: "20 1 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
