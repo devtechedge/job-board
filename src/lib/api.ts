@@ -72,7 +72,8 @@ export function jsonOk(data: unknown, status = 200): Response {
     headers: {
       ...CORS_HEADERS,
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=30",
+      // Browser 30 s; Vercel CDN 10 min, then a day of stale-while-revalidate.
+      "Cache-Control": "public, max-age=30, s-maxage=600, stale-while-revalidate=86400",
     },
   });
 }

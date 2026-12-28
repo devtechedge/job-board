@@ -50,8 +50,8 @@ ${jobs.map((job) => urlXml(origin, `/jobs/${xmlEscape(job.id)}`, job.last_seen_a
         return new Response(body, {
           headers: {
             "content-type": "application/xml; charset=utf-8",
-            // Crawl updates up to several times a day; don't cache the map all day.
-            "cache-control": "public, max-age=900",
+            // Crawl updates up to several times a day; browser caches 15 min, the CDN an hour.
+            "cache-control": "public, max-age=900, s-maxage=3600, stale-while-revalidate=86400",
           },
         });
       },
